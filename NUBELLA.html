@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BLOOM NUBELLA - Cojines ergonómicos, cómodos y lavables">
+  <meta name="keywords" content="cojines, ergonomicos, comodidad, lavables, bloom nubella">
+  <meta name="author" content="Leidy Dahiana Cardenas">
+  <title>BLOOM NUBELLA</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    header { background: #6c63ff; color: white; padding: 15px; text-align: center; }
+    nav { display: flex; justify-content: center; background: #333; }
+    nav a { color: white; padding: 14px 20px; text-decoration: none; }
+    nav a:hover { background: #575757; }
+
+    .container { padding: 20px; }
+
+    .productos { display: flex; flex-wrap: wrap; gap: 20px; }
+    .card { border: 1px solid #ccc; border-radius: 10px; padding: 10px; width: 300px; }
+    .card img { width: 100%; border-radius: 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid black; }
+    th, td { padding: 10px; text-align: center; }
+
+    form { margin-top: 20px; }
+    input, textarea { width: 100%; padding: 10px; margin: 5px 0; }
+    button { background: #6c63ff; color: white; padding: 10px; border: none; }
+
+    footer { background: #333; color: white; text-align: center; padding: 10px; }
+
+    /* Slider */
+.slider {
+  position: relative;
+  max-width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+/* Responsive */
+    @media (max-width: 768px) {
+      .productos { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+    <header>
+        <div class="logo-container">
+          <img src="https://i.imgur.com/JMKPsaE.jpeg" alt="Logo Bloom Nubella">
+          <h1>BLOOM NUBELLA</h1>
+        </div>
+        <p>Cojines ergonómicos, cómodos y lavables</p>
+      </header>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container" id="inicio">
+  <h2>Bienvenido</h2>
+  <p>Ofrecemos cojines de alta calidad diseñados para tu comodidad.</p>
+
+  <h3>Galería de productos</h3>
+  <div class="slider">
+   <img class="slide active" src="https://i.imgur.com/HykxJ00.jpg">
+<img class="slide" src="https://i.imgur.com/4HHn23R.jpg">
+<img class="slide" src="https://i.imgur.com/Egavaiz.jpg">
+<img class="slide" src="https://i.imgur.com/EKFXNeo.jpg">
+  </div>
+</div>
+
+<div class="container" id="productos">
+  <h2>Productos</h2>
+  <div class="productos">
+    <div class="productos">
+        <div class="card">
+          <img src="https://i.imgur.com/HykxJ00.jpg" alt="Cojín básico">
+          <h3>Cojín Mascota Básico</h3>
+          <p>$50.000</p>
+        </div>
+      
+        <div class="card">
+          <img src="https://i.imgur.com/4HHn23R.jpg" alt="Cojín premium">
+          <h3>Cojín Premium</h3>
+          <p>$70.000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Tabla de precios</h3>
+  <table>
+    <tr>
+      <th>Producto</th>
+      <th>Precio</th>
+    </tr>
+    <tr>
+      <td>Ergonómico</td>
+      <td>$50.000</td>
+    </tr>
+    <tr>
+      <td>Premium</td>
+      <td>$70.000</td>
+    </tr>
+  </table>
+
+  <h3>Características</h3>
+  <ul>
+    <li>Ergonómicos</li>
+    <li>Lavables</li>
+    <li>Reutilizables</li>
+  </ul>
+</div>
+
+<div class="container" id="contacto">
+  <h2>Contáctanos</h2>
+  <form onsubmit="return validarFormulario()">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="email" id="email" placeholder="Correo" required>
+    <textarea id="mensaje" placeholder="Mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <div class="redes">
+    <a href="https://wa.me/573159031641" target="_blank">📱 WhatsApp</a>
+    <a href="https://www.instagram.com/bloom_nubella" target="_blank">📸 Instagram</a>
+    <a href="https://www.tiktok.com/@bloom.nubella" target="_blank">🎵 TikTok</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 BLOOM NUBELLA</p>
+</footer>
+
+<script>
+function validarFormulario() {
+  let nombre = document.getElementById("nombre").value;
+  if(nombre.length < 3) {
+    alert("El nombre debe tener al menos 3 caracteres");
+    return false;
+  }
+  alert("Formulario enviado correctamente");
+  return true;
+}
+
+// Slider automático
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+function cambiarSlide() {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}
+
+setInterval(cambiarSlide, 3000);
+
+// Consumo API pública
+fetch('https://jsonplaceholder.typicode.com/posts/1')
+.then(res => res.json())
+.then(data => console.log("API:", data));
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BLOOM NUBELLA - Cojines ergonómicos, cómodos y lavables">
+  <meta name="keywords" content="cojines, ergonomicos, mascotas, comodidad, lavables">
+  <meta name="author" content="Leidy Dahiana Cardenas">
+  <meta name="robots" content="index, follow">
+
+  <title>BLOOM NUBELLA</title>
+
+  <style>
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.redes a {
+  text-decoration: none;
+  padding: 10px 15px;
+  background: #6c63ff;
+  color: white;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.redes a:hover {
+  background: #4a47c6;
+}
+.logo-container {
+    .logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* LOGO (NO TOCAR CON EFECTOS) */
+.logo-container img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* SOLO EL TEXTO */
+.logo-container h1 {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: linear-gradient(45deg, #ffffff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: aparecer 2s ease-in-out;
+}
+
+/* ANIMACIÓN */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+}
+
+.logo-container img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+    body { font-family: Arial, sans-serif; margin: 0; }
+
+    header {
+      background: #6c63ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #333;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 20px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #575757;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    /* SLIDER */
+    .slider {
+      position: relative;
+      max-width: 100%;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    /* PRODUCTOS */
+    .productos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      width: 300px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* TABLA */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* FORMULARIO */
+    form {
+      margin-top: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+    }
+
+    button {
+      background: #6c63ff;
+      color: white;
+      padding: 10px;
+      border: none;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .productos {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>BLOOM NUBELLA</h1>
+  <p>Cojines ergonómicos, cómodos y lavables</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#productos">Productos</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container" id="inicio">
+  <h2>Bienvenido</h2>
+  <p>Ofrecemos cojines diseñados para la comodidad de tus mascotas.</p>
+
+  <h3>Galería de productos</h3>
+  <div class="slider">
+    <div class="productos">
+  <div class="card">
+    <img src="https://i.imgur.com/HykxJ00.jpg" alt="Cojín básico">
+    <h3>Cojín Mascota Básico</h3>
+    <p>$50.000</p>
+  </div>
+
+  <div class="card">
+    <img src="https://i.imgur.com/4HHn23R.jpg" alt="Cojín premium">
+    <h3>Cojín Premium</h3>
+    <p>$70.000</p>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="container" id="productos">
+  <h2>Productos</h2>
+
+  <div class="productos">
+    <div class="card">
+      <img src="https://i.imgur.com/HykxJ00.jpg">
+      <h3>Cojín Mascota Básico</h3>
+      <p>$50.000</p>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/4HHn23R.jpg">
+      <h3>Cojín Premium</h3>
+      <p>$70.000</p>
+    </div>
+  </div>
+
+  <h3>Tabla de precios</h3>
+  <table>
+    <tr>
+      <th>Producto</th>
+      <th>Precio</th>
+    </tr>
+    <tr>
+      <td>Básico</td>
+      <td>$50.000</td>
+    </tr>
+    <tr>
+      <td>Premium</td>
+      <td>$70.000</td>
+    </tr>
+  </table>
+
+  <h3>Características</h3>
+  <ul>
+    <li>Ergonómicos</li>
+    <li>Lavables</li>
+    <li>Reutilizables</li>
+  </ul>
+</div>
+
+<div class="container" id="contacto">
+  <h2>Contáctanos</h2>
+
+  <form onsubmit="return validarFormulario()">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="email" id="email" placeholder="Correo" required>
+    <textarea id="mensaje" placeholder="Mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2026 BLOOM NUBELLA</p>
+</footer>
+
+<script>
+  // SLIDER
+  let slides = document.querySelectorAll('.slide');
+  let index = 0;
+
+  function cambiarSlide() {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }
+
+  setInterval(cambiarSlide, 3000);
+
+  // VALIDACIONES
+  function validarFormulario() {
+    let nombre = document.getElementById("nombre").value;
+    let email = document.getElementById("email").value;
+
+    if (nombre.length < 3) {
+      alert("El nombre debe tener al menos 3 caracteres");
+      return false;
+    }
+
+    if (!email.includes("@")) {
+      alert("Correo inválido");
+      return false;
+    }
+
+    alert("Formulario enviado correctamente");
+    return true;
+  }
+
+  // CONSUMO API
+  fetch('https://jsonplaceholder.typicode.com/posts/1')
+    .then(res => res.json())
+    .then(data => console.log("API:", data));
+</script>
+
+</body>
+</html>
